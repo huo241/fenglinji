@@ -25,3 +25,5 @@ dist/
 .autopublish.log
 .autopublish-pause
 __pycache__/
+.autopublish-stdout.log
+.autopublish-stderr.log
