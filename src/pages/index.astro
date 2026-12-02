@@ -1,26 +1,36 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
 import PostCard from '../components/PostCard.astro';
-import Sidebar from '../components/Sidebar.astro';
+import { SITE, SECTIONS } from '../config';
 
 const posts = (await getCollection('blog')).sort(
   (a, b) => Number(b.data.pinned) - Number(a.data.pinned) || b.data.date.valueOf() - a.data.date.valueOf()
 );
 ---
 
-<BaseLayout>
-  <Hero />
+<BaseLayout noSidebar>
+  <section class="volks-hero reveal">
+    <div class="volks-hero-eyebrow">Est. 2026 · A Private Garden of Words</div>
+    <h1 class="volks-hero-title">{SITE.name}</h1>
+    <p class="volks-hero-subtitle">其疾如风 · 其徐如林。<br />随笔与讲义，山水与纸墨之间的一点私心。</p>
+    <div class="volks-hero-actions">
+      <a href="#recent" class="volks-btn volks-btn-primary">开始阅读 ↓</a>
+      <a href={`/${SECTIONS[0].key}/`} class="volks-btn volks-btn-ghost">{SECTIONS[0].label} →</a>
+    </div>
+    <div class="volks-hero-art" aria-hidden="true">
+      <svg viewBox="0 0 600 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 250 L120 170 L210 225 L330 120 L440 210 L540 155 L600 200 L600 340 L0 340 Z" fill="currentColor" opacity="0.5" />
+        <path d="M0 300 L90 235 L200 285 L300 205 L410 275 L520 215 L600 270 L600 340 L0 340 Z" fill="currentColor" />
+        <circle cx="470" cy="85" r="46" fill="currentColor" opacity="0.35" />
+      </svg>
+    </div>
+  </section>
 
-  <main class="container home-main">
-    <section>
-      <div class="section-head reveal">
-        <h2>最近文章</h2>
-        <span>RECENT POSTS</span>
-      </div>
+  <div id="recent">
+    <div class="section-label"><h2>Recent Posts</h2></div>
+    <div class="posts-list">
       {posts.map((post, i) => <PostCard post={post} index={i} />)}
-    </section>
-    <Sidebar />
-  </main>
+    </div>
+  </div>
 </BaseLayout>

@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Sidebar from '../../components/Sidebar.astro';
 import Comments from '../../components/Comments.astro';
 
 export async function getStaticPaths() {
@@ -17,17 +18,30 @@ const fmt = (d: Date) =>
 ---
 
 <BaseLayout title={title} description={description} type="article" publishedAt={date}>
-  <main class="container">
-    <article class="prose" style="margin-top:48px;">
-      <h1 transition:name={`post-title-${post.id}`}>{title}</h1>
-      <div class="prose-meta">
-        <span>{fmt(date)}</span>
-        <span><a href={category === '随笔' ? '/essays/' : '/lectures/'} style="color:var(--accent)">{category}</a></span>
-        {tags.map((t) => <span class="tag">{t}</span>)}
+  <Sidebar slot="sidebar" />
+
+  <article class="article reveal">
+    <header class="article-header">
+      <h1 class="article-title" transition:name={`post-title-${post.id}`}>{title}</h1>
+      <div class="article-meta">
+        <time datetime={date.toISOString()}>{fmt(date)}</time>
+        <span class="post-category">{category}</span>
       </div>
+      <hr class="article-rule" />
+    </header>
+
+    <div class="prose">
       <Content />
-      <Comments />
+    </div>
+
+    <div class="article-tags">
+      {tags.map((t) => <span class="post-tag">{t}</span>)}
+    </div>
+
+    <Comments />
+
+    <div class="article-footer">
       <a href="/" class="back-link">← 回到首页</a>
-    </article>
-  </main>
+    </div>
+  </article>
 </BaseLayout>

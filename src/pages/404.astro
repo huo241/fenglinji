@@ -2,10 +2,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="页面走丢了">
-  <main class="container" style="text-align:center;padding:100px 24px;">
-    <h1 style="font-family:var(--serif);font-size:72px;margin:0 0 8px;">404</h1>
-    <p style="color:var(--muted);letter-spacing:2px;">风过林梢，什么也没留下。</p>
-    <a href="/" class="back-link" style="justify-content:center;display:inline-flex;">← 回到首页</a>
-  </main>
+<BaseLayout title="页面走丢了" noSidebar>
+  <div class="page-header" style="padding:100px 0;">
+    <h1 class="page-title" style="font-size:6rem;">404</h1>
+    <p class="page-description">风过林梢，什么也没留下。</p>
+    <hr class="page-rule" />
+    <p style="margin-top:32px;"><a href="/" class="volks-btn volks-btn-primary">← 回到首页</a></p>
+  </div>
 </BaseLayout>
