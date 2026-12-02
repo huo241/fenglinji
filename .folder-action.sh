@@ -9,7 +9,7 @@ LOG="$REPO/.autopublish.log"
 # 等 Typora 写完（连续 3 秒无变化）
 last=""
 for i in 1 2 3 4 5 6 7 8 9 10; do
-  cur=$(find "$BLOG_DIR" -maxdepth 1 -name '*.md' -exec stat -f '%N %m %z' {} \; | sort | md5 -q)
+  cur=$(stat -f '%N %m %z' "$BLOG_DIR"/*.md 2>/dev/null | sort | md5 -q)
   if [ "$cur" = "$last" ]; then
     break
   fi
@@ -18,6 +18,9 @@ for i in 1 2 3 4 5 6 7 8 9 10; do
 done
 
 cd "$REPO" || exit 1
+
+# 让 git 输出原始中文文件名（不转义成 \350\264 这种八进制）
+git config core.quotepath false
 
 # 暂停开关：存在 .autopublish-pause 时不发布（写草稿用）
 if [ -f "$REPO/.autopublish-pause" ]; then
