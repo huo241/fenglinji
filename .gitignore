@@ -21,9 +21,7 @@ dist/
 !public/**/*.png
 .playwright-cli/
 
-# 自动发布守护状态
-.autopublish-state.json
+# 自动发布日志与暂停开关
 .autopublish.log
 .autopublish-pause
 __pycache__/
-.autopublish.log
