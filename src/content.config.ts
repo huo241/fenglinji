@@ -10,6 +10,7 @@ const blog = defineCollection({
     category: z.enum(['随笔', '讲义']),
     tags: z.array(z.string()).default([]),
     pinned: z.boolean().default(false),
+    draft: z.boolean().default(false),
   }),
 });
 

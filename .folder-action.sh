@@ -19,18 +19,42 @@ done
 
 cd "$REPO" || exit 1
 
-# 只处理文章相关改动
-if [ -z "$(git status --porcelain -- src/content/blog)" ]; then
+# 暂停开关：存在 .autopublish-pause 时不发布（写草稿用）
+if [ -f "$REPO/.autopublish-pause" ]; then
+  echo "$(date '+%F %T') 暂停中（.autopublish-pause 存在），跳过" >> "$LOG"
+  exit 0
+fi
+
+# 只处理文章相关改动（打开文件不产生改动，这里直接退出）
+changed=$(git status --porcelain -- src/content/blog)
+if [ -z "$changed" ]; then
+  exit 0
+fi
+
+# 逐个检查改动文章：默认发布，只有标了 draft: true 的跳过
+ready=""
+while IFS= read -r line; do
+  f=$(echo "$line" | awk '{print $NF}')
+  [ -f "$f" ] || continue
+  if grep -q '^draft: *true' "$f"; then
+    echo "$(date '+%F %T') 跳过草稿: $f" >> "$LOG"
+  else
+    ready="$ready $f"
+  fi
+done <<< "$changed"
+
+if [ -z "$ready" ]; then
   exit 0
 fi
 
 # 取文章标题作 commit message
-msg=$(git status --porcelain -- src/content/blog | awk '{print $NF}' | while read -r f; do
-  [ -f "$f" ] && sed -n 's/^title: *//p' "$f" | head -1 | tr -d '"'
+msg=$(for f in $ready; do
+  sed -n 's/^title: *//p' "$f" | head -1 | tr -d '"'
 done | head -1)
 [ -z "$msg" ] && msg="自动发布：$(date '+%Y-%m-%d %H:%M')"
 
-git add -A
+# 只暂存标记为发布的文章，避免把草稿一起提交
+for f in $ready; do git add "$f"; done
 git commit -m "$msg" >> "$LOG" 2>&1
 
 # 推送：代理优先，直连兜底
