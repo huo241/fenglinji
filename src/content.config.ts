@@ -5,7 +5,7 @@ const blog = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
   schema: z.object({
     title: z.string(),
-    description: z.string().default(''),
+    description: z.string().nullish().transform(v => v ?? ''),
     date: z.coerce.date(),
     category: z.enum(['随笔', '讲义']),
     tags: z.array(z.string()).default([]),
