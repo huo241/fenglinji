@@ -20,3 +20,9 @@ dist/
 *.png
 !public/**/*.png
 .playwright-cli/
+
+# 自动发布守护状态
+.autopublish-state.json
+.autopublish.log
+.autopublish-pause
+__pycache__/
